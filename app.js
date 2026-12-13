@@ -16,9 +16,7 @@ async function api(url,options={}) {
 
   return data;
 }
-  if(!res.ok)throw new Error(data.error||"Request failed");
-  return data;
-}
+ 
 function message(text,error=false){const el=$("#message");el.textContent=text;el.className="message"+(error?" error":"");el.classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"});}
 function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function ago(d){let m=Math.floor((Date.now()-new Date(d).getTime())/60000);return m<1?"just now":m<60?`${m} min ago`:m<1440?`${Math.floor(m/60)} hr ago`:`${Math.floor(m/1440)} day(s) ago`;}
