@@ -2,12 +2,20 @@ const $=s=>document.querySelector(s);
 let token=localStorage.getItem("gw_token")||"", user=JSON.parse(localStorage.getItem("gw_user")||"null");
 let currentTab="feed", saved=[], reports=[], tips=[], advisories=[], searchText="", areaFilter="All areas",statusFilter="All statuses",sort="recent";
 const statuses=["Power On","Outage","Low Voltage","Fluctuating"];
-const headers=()=>token?{"Content-Type":"application/json","Authorization":`Bearer ${token}`} : {"Content-Type":"application/json"};
 const API_URL = "https://gridwatch-gh-backend.onrender.com";
 
 async function api(url,options={}) {
-  const res=await fetch(API_URL+"/api"+url,{...options,headers:{...headers(),...(options.headers||{})}});
+  const res=await fetch(API_URL+"/api"+url,{
+    ...options,
+    headers:{...headers(),...(options.headers||{})}
+  });
+
   const data=await res.json().catch(()=>({}));
+
+  if(!res.ok)throw new Error(data.error||"Request failed");
+
+  return data;
+}
   if(!res.ok)throw new Error(data.error||"Request failed");
   return data;
 }
