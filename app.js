@@ -3,6 +3,14 @@ let token=localStorage.getItem("gw_token")||"", user=JSON.parse(localStorage.get
 let currentTab="feed", saved=[], reports=[], tips=[], advisories=[], searchText="", areaFilter="All areas",statusFilter="All statuses",sort="recent";
 const statuses=["Power On","Outage","Low Voltage","Fluctuating"];
 const API_URL = "https://gridwatch-gh-backend.onrender.com";
+const headers = () => token
+  ? {
+      "Content-Type": "application/json",
+      "Authorization": `Bearer ${token}`
+    }
+  : {
+      "Content-Type": "application/json"
+    };
 
 async function api(url,options={}) {
   const res=await fetch(API_URL+"/api"+url,{
